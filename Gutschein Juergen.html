@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="de">
+ <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260714-05-1435aa9"}');</script><script src="/_sdk/f432b76fb310b513.telemetry_sdk.js" integrity="sha512-9FJQ55EKmmqhyyik8BhrMVfm0+iYYfb8uOlRsjtkxJMEI97qOVEI4PnHohDjQAtvAep0IOEpdQ64eki0sz62ug=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#252728">
+  <title>Gutschein für Dich – Zermatt</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/719055fef2a85d14.editing_sdk.js" integrity="sha512-kFqrdGgIiTOsu307feB5Cy3JVP9IayftsmCIZ0csxYBGuBmJQPhyvcnmKR8F0fTW97h5s1gAvz3SumI8zJ6OxQ=="></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #f4f2ed;
+      --muted: #c9c8c4;
+      --quiet: #969895;
+      --line: rgba(255,255,255,.16);
+      --glass: rgba(35,37,38,.72);
+      --glass-strong: rgba(26,28,29,.9);
+      --silver: #dedbd4;
+      --charcoal: #252728;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      overflow-x: hidden;
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: #252728;
+    }
+
+    button, input, textarea, select { font: inherit; }
+
+    button:focus-visible {
+      outline: 2px solid #f4f2ed;
+      outline-offset: 4px;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      min-height: calc(100 * min(var(--vh, 1vh), 1vh));
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: -5;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 72% 18%, rgba(255,255,255,.13), transparent 20%),
+        linear-gradient(160deg, #54585a 0%, #303335 46%, #17191a 100%);
+    }
+
+    .grain {
+      position: absolute;
+      inset: 0;
+      opacity: .13;
+      background-image:
+        radial-gradient(rgba(255,255,255,.75) .55px, transparent .7px),
+        radial-gradient(rgba(0,0,0,.7) .55px, transparent .7px);
+      background-position: 0 0, 5px 5px;
+      background-size: 9px 9px;
+      mix-blend-mode: soft-light;
+    }
+
+    .moon {
+      position: absolute;
+      width: 21rem;
+      height: 21rem;
+      top: -9rem;
+      right: -7rem;
+      border-radius: 50%;
+      background: rgba(237,236,230,.14);
+      filter: blur(1px);
+      box-shadow: 0 0 80px rgba(255,255,255,.1);
+    }
+
+    .mist {
+      position: absolute;
+      left: -15%;
+      width: 130%;
+      height: 22%;
+      bottom: 18%;
+      background: linear-gradient(90deg, transparent, rgba(230,232,230,.12), transparent);
+      filter: blur(28px);
+      transform: rotate(-3deg);
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+
+    .mountain-back,
+    .mountain-main,
+    .mountain-snow {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      transform-origin: bottom center;
+    }
+
+    .mountain-back {
+      bottom: 0;
+      width: 150%;
+      height: 45%;
+      background: #292c2d;
+      opacity: .76;
+      clip-path: polygon(0 100%, 0 77%, 12% 59%, 20% 69%, 29% 45%, 38% 72%, 51% 46%, 62% 68%, 76% 38%, 86% 63%, 100% 43%, 100% 100%);
+    }
+
+    .mountain-main {
+      bottom: -1%;
+      width: min(1320px, 142%);
+      height: 65%;
+      background: linear-gradient(112deg, #111314 0 47%, #343739 47% 67%, #1b1e1f 67%);
+      filter: drop-shadow(0 -20px 30px rgba(0,0,0,.24));
+      clip-path: polygon(0 100%, 10% 83%, 23% 75%, 35% 59%, 44% 46%, 51% 6%, 57% 39%, 65% 57%, 77% 72%, 88% 78%, 100% 100%);
+    }
+
+    .mountain-snow {
+      bottom: 34%;
+      width: min(650px, 70%);
+      height: 31%;
+      opacity: .35;
+      background: linear-gradient(145deg, #f1f1ed, #8d9292);
+      clip-path: polygon(38% 0, 50% 21%, 57% 46%, 69% 63%, 57% 54%, 49% 37%, 43% 49%, 31% 37%);
+    }
+
+    .scene {
+      width: 100%;
+      min-height: calc(100 * min(var(--vh, 1vh), 1vh));
+      padding: max(1.25rem, env(safe-area-inset-top)) 1.1rem max(1.5rem, env(safe-area-inset-bottom));
+      display: grid;
+      place-items: center;
+      transition: opacity .45s ease, transform .45s ease, visibility .45s;
+    }
+
+    .scene[hidden] { display: none; }
+
+    .scene.is-leaving {
+      opacity: 0;
+      transform: scale(.975) translateY(-8px);
+    }
+
+    .scene.is-entering {
+      animation: sceneIn .65s cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    .start-card,
+    .voucher-card {
+      width: min(100%, 520px);
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(53,56,57,.82), rgba(25,27,28,.84));
+      box-shadow: 0 28px 90px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .start-card {
+      padding: clamp(2rem, 7vw, 3.75rem) 1.5rem;
+      text-align: center;
+      border-radius: 2px 42px 2px 42px;
+    }
+
+    .eyebrow {
+      margin: 0 0 1rem;
+      text-transform: uppercase;
+      letter-spacing: .24em;
+    }
+
+    .start-title {
+      margin: 0 auto;
+      max-width: 380px;
+      font-family: "Playfair Display", serif;
+      line-height: 1.08;
+    }
+
+    .gift-button {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      margin: 2.25rem auto 1.3rem;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: #202223;
+      background: rgba(236,234,227,.96);
+      cursor: pointer;
+      box-shadow: 0 18px 50px rgba(0,0,0,.35), 0 0 0 10px rgba(255,255,255,.055);
+      animation: wobble 2.25s ease-in-out infinite;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .gift-button:hover {
+      animation-play-state: paused;
+      transform: translateY(-4px) rotate(-2deg);
+      box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 0 12px rgba(255,255,255,.07);
+    }
+
+    .gift-button svg {
+      width: 68px;
+      height: 68px;
+      stroke-width: 1.35;
+    }
+
+    .gift-glow {
+      position: absolute;
+      inset: -17px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50%;
+      animation: pulseRing 2.25s ease-out infinite;
+    }
+
+    .gift-instruction {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .voucher-card {
+      padding: clamp(1.5rem, 5vw, 2.5rem);
+      border-radius: 30px 4px 30px 4px;
+    }
+
+    .voucher-header {
+      position: relative;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .voucher-kicker {
+      margin: 0 0 .45rem;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+    }
+
+    .voucher-title {
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      line-height: 1.06;
+    }
+
+    .date-card {
+      margin-top: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      padding: .9rem 1rem;
+      border-left: 2px solid rgba(255,255,255,.55);
+      background: rgba(255,255,255,.055);
+    }
+
+    .date-card svg {
+      width: 21px;
+      flex: 0 0 auto;
+      color: var(--silver);
+    }
+
+    .date-label {
+      margin: 0 0 .12rem;
+      color: var(--quiet);
+      text-transform: uppercase;
+      letter-spacing: .14em;
+    }
+
+    .date-value { margin: 0; }
+
+    .reveal-heading {
+      margin: 1.55rem 0 1rem;
+      font-family: "Playfair Display", serif;
+    }
+
+    .reveal-list {
+      display: grid;
+      gap: .55rem;
+    }
+
+    .reveal-button {
+      position: relative;
+      width: 100%;
+      min-height: 50px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 12px;
+      color: var(--ink);
+      background: rgba(255,255,255,.045);
+      cursor: pointer;
+      transition: border-color .25s ease, transform .25s ease, background .25s ease;
+    }
+
+    .reveal-button:not(:disabled):hover {
+      transform: translateX(3px);
+      border-color: rgba(255,255,255,.35);
+      background: rgba(255,255,255,.08);
+    }
+
+    .reveal-button:disabled { cursor: default; }
+
+    .reveal-button.is-locked { opacity: .4; }
+
+    .reveal-button.is-current {
+      border-color: rgba(255,255,255,.42);
+      animation: softPulse 1.8s ease-in-out infinite;
+    }
+
+    .covered-state,
+    .revealed-state {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      padding: .65rem .85rem;
+      transition: opacity .35s ease, transform .35s ease;
+    }
+
+    .covered-state {
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .covered-left {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+    }
+
+    .hint-number {
+      display: grid;
+      place-items: center;
+      width: 27px;
+      height: 27px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50%;
+      color: var(--muted);
+      font-size: .72rem;
+    }
+
+    .covered-label {
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: var(--muted);
+    }
+
+    .covered-state svg {
+      width: 17px;
+      color: var(--muted);
+    }
+
+    .revealed-state {
+      position: absolute;
+      inset: 0;
+      justify-content: center;
+      gap: .55rem;
+      opacity: 0;
+      transform: translateY(12px);
+      font-family: "Playfair Display", serif;
+      background: linear-gradient(90deg, rgba(222,219,212,.12), rgba(255,255,255,.05));
+    }
+
+    .revealed-state svg {
+      width: 17px;
+      color: var(--silver);
+    }
+
+    .reveal-button.is-revealed .covered-state {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+
+    .reveal-button.is-revealed .revealed-state {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .progress-area {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+
+    .progress-track {
+      height: 3px;
+      flex: 1;
+      overflow: hidden;
+      border-radius: 99px;
+      background: rgba(255,255,255,.12);
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: #dedbd4;
+      transition: width .4s ease;
+    }
+
+    .progress-count {
+      min-width: 34px;
+      color: var(--quiet);
+      text-align: right;
+    }
+
+    .destination-button {
+      width: 100%;
+      min-height: 54px;
+      margin-top: 1.2rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: .7rem;
+      border: 0;
+      border-radius: 12px;
+      color: #222425;
+      background: #e3e0d9;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0,0,0,.2);
+      animation: destinationIn .55s ease both;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .destination-button.is-visible { display: flex; }
+
+    .destination-button:hover {
+      transform: translateY(-2px);
+      background: #f1eee8;
+    }
+
+    .destination-button svg { width: 18px; }
+
+    .final-scene {
+      position: relative;
+      text-align: center;
+    }
+
+    #confettiCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .final-content {
+      position: relative;
+      z-index: 4;
+      width: min(100%, 760px);
+      padding: 2rem 1rem;
+    }
+
+    .final-kicker {
+      margin: 0 0 .7rem;
+      letter-spacing: .33em;
+      text-transform: uppercase;
+      animation: riseIn .7s .1s both;
+    }
+
+    .destination-title {
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      line-height: .95;
+      letter-spacing: .04em;
+      text-shadow: 0 14px 45px rgba(0,0,0,.65);
+      animation: titleReveal 1s .18s cubic-bezier(.16,.8,.25,1) both;
+    }
+
+    .destination-line {
+      width: 70px;
+      height: 1px;
+      margin: 1.6rem auto;
+      background: rgba(255,255,255,.62);
+      animation: lineGrow .7s .8s both;
+    }
+
+    .final-message {
+      max-width: 560px;
+      margin: 0 auto;
+      font-family: "Playfair Display", serif;
+      line-height: 1.45;
+      animation: riseIn .7s .85s both;
+    }
+
+    .heart {
+      display: inline-block;
+      animation: heartbeat 1.5s 1.6s infinite;
+    }
+
+    .replay-button {
+      margin-top: 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      min-height: 46px;
+      padding: .65rem 1rem;
+      border: 1px solid rgba(255,255,255,.32);
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(24,26,27,.48);
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      animation: riseIn .7s 1.05s both;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .replay-button:hover {
+      background: rgba(255,255,255,.12);
+      transform: translateY(-2px);
+    }
+
+    .replay-button svg { width: 17px; }
+
+    .screen-reader-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(0) translateY(0); }
+      12% { transform: rotate(-5deg) translateY(-2px); }
+      24% { transform: rotate(5deg) translateY(-2px); }
+      36% { transform: rotate(-3deg); }
+      48% { transform: rotate(3deg); }
+      62% { transform: rotate(0); }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(.86); opacity: 0; }
+      35% { opacity: .8; }
+      100% { transform: scale(1.16); opacity: 0; }
+    }
+
+    @keyframes softPulse {
+      50% { box-shadow: 0 0 0 3px rgba(255,255,255,.055); }
+    }
+
+    @keyframes drift {
+      to { transform: translateX(8%) rotate(1deg); }
+    }
+
+    @keyframes sceneIn {
+      from { opacity: 0; transform: translateY(18px) scale(.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes destinationIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes titleReveal {
+      from { opacity: 0; transform: scale(.82); filter: blur(8px); letter-spacing: .16em; }
+      to { opacity: 1; transform: scale(1); filter: blur(0); letter-spacing: .04em; }
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lineGrow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes heartbeat {
+      0%, 40%, 100% { transform: scale(1); }
+      15% { transform: scale(1.16); }
+      28% { transform: scale(1.05); }
+    }
+
+    @media (max-width: 520px) {
+      .scene { align-items: center; }
+      .voucher-card { padding: 1.25rem; }
+      .mountain-main { height: 56%; }
+      .mountain-snow { bottom: 29%; }
+      .moon { width: 15rem; height: 15rem; }
+    }
+
+    @media (max-height: 720px) and (orientation: landscape) {
+      .scene { padding-block: 1rem; }
+      .start-card { padding: 1.5rem; }
+      .gift-button { width: 112px; height: 112px; margin-block: 1.2rem .8rem; }
+      .gift-button svg { width: 52px; height: 52px; }
+      .voucher-card { max-width: 720px; }
+      .reveal-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+  <script src="/_sdk/0179d719c431a79e.data_sdk.js" type="text/javascript" integrity="sha512-OsRvJkI5GkC3MJQcgotQYotpzrMSX415GiKKgvYdxQEEkzD/fdchShO2FMSy0PJr/tiINMXOk5Vl2zAgg6bUiA=="></script>
+  <script src="/_sdk/9432170dbd2ae0df.resizing_sdk.js" type="text/javascript" integrity="sha512-FeT+58sb1f9ejWPWFjCbJvTT+SDwGV+ngrHUnlO7TWEOoqwOLj6p256kO3vOL7DIWl1cIgrobiof8v2bOigwPg=="></script>
+ </head>
+ <body data-template-id="__page-root">
+  <div class="app-shell">
+   <div class="atmosphere" aria-hidden="true">
+    <div class="moon"></div>
+    <div class="grain"></div>
+    <div class="mist"></div>
+    <div class="mountain-back"></div>
+    <div class="mountain-main"></div>
+    <div class="mountain-snow"></div>
+   </div>
+   <header class="screen-reader-status" aria-label="Interaktiver Reisegutschein">
+    <h1>Gutschein Zermatt</h1>
+   </header>
+   <main>
+    <section id="startScene" class="scene" aria-labelledby="startTitle">
+     <div data-template-id="start-card" class="canva-card start-card">
+      <p data-template-id="start-eyebrow" class="canva-text eyebrow">Eine kleine Überraschung</p>
+      <h2 id="startTitle" data-template-id="start-title" class="canva-text start-title">Etwas Besonderes wartet auf dich.</h2><button id="giftButton" data-template-id="gift-button" class="canva-button gift-button" type="button" aria-label="Geschenk öffnen"> <span class="gift-glow" aria-hidden="true"></span> <i data-lucide="gift" aria-hidden="true"></i> </button>
+      <p data-template-id="gift-instruction" class="canva-text gift-instruction">Tippe auf das Geschenk</p>
+     </div>
+    </section>
+    <section id="voucherScene" class="scene" aria-labelledby="voucherTitle" hidden>
+     <article data-template-id="voucher-card" class="canva-card voucher-card">
+      <header class="voucher-header">
+       <p data-template-id="voucher-kicker" class="canva-text voucher-kicker">Nur für dich</p>
+       <h2 id="voucherTitle" data-template-id="voucher-title" class="canva-text voucher-title">Gutschein für DICH</h2>
+       <div data-template-id="date-card" class="canva-card date-card">
+        <i data-lucide="calendar-days" aria-hidden="true"></i>
+        <div>
+         <p data-template-id="date-label" class="canva-text date-label">Save The Date</p>
+         <p data-template-id="date-value" class="canva-text date-value">13.08.2026 bis 16.08.2026</p>
+        </div>
+       </div>
+      </header>
+      <h3 data-template-id="reveal-heading" class="canva-text reveal-heading">Und das erwartet dich:</h3>
+      <div class="reveal-list" aria-label="Hinweise zum Gutschein">
+       <button class="reveal-button is-current" type="button" data-index="0" aria-expanded="false"> <span class="covered-state"> <span class="covered-left"> <span class="hint-number">01</span> <span data-template-id="reveal-prompt-1" class="canva-text covered-label">Hinweis aufdecken</span> </span> <i data-lucide="sparkles" aria-hidden="true"></i> </span> <span class="revealed-state"> <i data-lucide="check" aria-hidden="true"></i> <span data-template-id="reveal-text-1" class="canva-text">Kurztrip</span> </span> </button> <button class="reveal-button is-locked" type="button" data-index="1" aria-expanded="false" disabled> <span class="covered-state"> <span class="covered-left"> <span class="hint-number">02</span> <span data-template-id="reveal-prompt-2" class="canva-text covered-label">Hinweis aufdecken</span> </span> <i data-lucide="sparkles" aria-hidden="true"></i> </span> <span class="revealed-state"> <i data-lucide="check" aria-hidden="true"></i> <span data-template-id="reveal-text-2" class="canva-text">Auszeit</span> </span> </button> <button class="reveal-button is-locked" type="button" data-index="2" aria-expanded="false" disabled> <span class="covered-state"> <span class="covered-left"> <span class="hint-number">03</span> <span data-template-id="reveal-prompt-3" class="canva-text covered-label">Hinweis aufdecken</span> </span> <i data-lucide="sparkles" aria-hidden="true"></i> </span> <span class="revealed-state"> <i data-lucide="check" aria-hidden="true"></i> <span data-template-id="reveal-text-3" class="canva-text">Wandern</span> </span> </button> <button class="reveal-button is-locked" type="button" data-index="3" aria-expanded="false" disabled> <span class="covered-state"> <span class="covered-left"> <span class="hint-number">04</span> <span data-template-id="reveal-prompt-4" class="canva-text covered-label">Hinweis aufdecken</span> </span> <i data-lucide="sparkles" aria-hidden="true"></i> </span> <span class="revealed-state"> <i data-lucide="check" aria-hidden="true"></i> <span data-template-id="reveal-text-4" class="canva-text">Wellness</span> </span> </button> <button class="reveal-button is-locked" type="button" data-index="4" aria-expanded="false" disabled> <span class="covered-state"> <span class="covered-left"> <span class="hint-number">05</span> <span data-template-id="reveal-prompt-5" class="canva-text covered-label">Hinweis aufdecken</span> </span> <i data-lucide="sparkles" aria-hidden="true"></i> </span> <span class="revealed-state"> <i data-lucide="check" aria-hidden="true"></i> <span data-template-id="reveal-text-5" class="canva-text">Time for two</span> </span> </button> <button class="reveal-button is-locked" type="button" data-index="5" aria-expanded="false" disabled> <span class="covered-state"> <span class="covered-left"> <span class="hint-number">06</span> <span data-template-id="reveal-prompt-6" class="canva-text covered-label">Hinweis aufdecken</span> </span> <i data-lucide="sparkles" aria-hidden="true"></i> </span> <span class="revealed-state"> <i data-lucide="heart" aria-hidden="true"></i> <span data-template-id="reveal-text-6" class="canva-text">Mit der Liebe deines Lebens</span> </span> </button> <button class="reveal-button is-locked" type="button" data-index="6" aria-expanded="false" disabled> <span class="covered-state"> <span class="covered-left"> <span class="hint-number">07</span> <span data-template-id="reveal-prompt-7" class="canva-text covered-label">Hinweis aufdecken</span> </span> <i data-lucide="sparkles" aria-hidden="true"></i> </span> <span class="revealed-state"> <i data-lucide="map-pin" aria-hidden="true"></i> <span data-template-id="reveal-text-7" class="canva-text">Und hier geht’s hin …</span> </span> </button>
+      </div>
+      <div class="progress-area" aria-hidden="true">
+       <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+       </div><span id="progressCount" class="progress-count">0/7</span>
+      </div><button id="destinationButton" data-template-id="destination-button" class="canva-button destination-button" type="button"> <span>Reiseziel entdecken</span> <i data-lucide="arrow-right" aria-hidden="true"></i> </button>
+      <p id="revealStatus" class="screen-reader-status" aria-live="polite"></p>
+     </article>
+    </section>
+    <section id="finalScene" class="scene final-scene" aria-labelledby="destinationTitle" hidden>
+     <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+     <div class="final-content">
+      <p data-template-id="final-kicker" class="canva-text final-kicker">Unser Reiseziel</p>
+      <h2 id="destinationTitle" data-template-id="destination-title" class="canva-text destination-title">ZERMATT</h2>
+      <div class="destination-line" aria-hidden="true"></div>
+      <p data-template-id="final-message" class="canva-text final-message">Ich freu mich auf eine schöne Zeit mit DIR <span class="heart" aria-label="Herz">♥️</span></p><button id="replayButton" data-template-id="replay-button" class="canva-button replay-button" type="button"> <i data-lucide="rotate-ccw" aria-hidden="true"></i> <span>Nochmal ansehen</span> </button>
+     </div>
+    </section>
+   </main>
+   <footer class="screen-reader-status">
+    <p>Persönlicher Reisegutschein nach Zermatt.</p>
+   </footer>
+  </div>
+  <script>
+    (() => {
+      const startScene = document.getElementById("startScene");
+      const voucherScene = document.getElementById("voucherScene");
+      const finalScene = document.getElementById("finalScene");
+      const giftButton = document.getElementById("giftButton");
+      const destinationButton = document.getElementById("destinationButton");
+      const replayButton = document.getElementById("replayButton");
+      const revealButtons = Array.from(document.querySelectorAll(".reveal-button"));
+      const progressFill = document.getElementById("progressFill");
+      const progressCount = document.getElementById("progressCount");
+      const revealStatus = document.getElementById("revealStatus");
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let revealedCount = 0;
+      let confettiFrame = null;
+      let confettiPieces = [];
+
+      function showScene(current, next, focusTarget) {
+        current.classList.add("is-leaving");
+
+        window.setTimeout(() => {
+          current.hidden = true;
+          current.classList.remove("is-leaving");
+          next.hidden = false;
+          next.classList.add("is-entering");
+
+          window.setTimeout(() => {
+            next.classList.remove("is-entering");
+            if (focusTarget) focusTarget.focus({ preventScroll: true });
+          }, reduceMotion ? 10 : 650);
+        }, reduceMotion ? 10 : 420);
+      }
+
+      function openGift() {
+        showScene(startScene, voucherScene, revealButtons[0]);
+      }
+
+      function revealHint(button) {
+        const index = Number(button.dataset.index);
+        if (button.disabled || button.classList.contains("is-revealed") || index !== revealedCount) return;
+
+        button.classList.remove("is-current", "is-locked");
+        button.classList.add("is-revealed");
+        button.setAttribute("aria-expanded", "true");
+        button.disabled = true;
+
+        revealedCount += 1;
+        progressFill.style.width = `${(revealedCount / revealButtons.length) * 100}%`;
+        progressCount.textContent = `${revealedCount}/${revealButtons.length}`;
+        revealStatus.textContent = `Hinweis ${revealedCount} von ${revealButtons.length} wurde aufgedeckt.`;
+
+        const nextButton = revealButtons[revealedCount];
+        if (nextButton) {
+          nextButton.disabled = false;
+          nextButton.classList.remove("is-locked");
+          nextButton.classList.add("is-current");
+          window.setTimeout(() => nextButton.focus({ preventScroll: true }), 340);
+        } else {
+          destinationButton.classList.add("is-visible");
+          revealStatus.textContent = "Alle Hinweise wurden aufgedeckt. Das Reiseziel kann jetzt entdeckt werden.";
+          window.setTimeout(() => destinationButton.focus({ preventScroll: true }), 420);
+        }
+      }
+
+      function sizeCanvas() {
+        const rect = finalScene.getBoundingClientRect();
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * ratio));
+        canvas.height = Math.max(1, Math.floor(rect.height * ratio));
+        canvas.style.width = `${rect.width}px`;
+        canvas.style.height = `${rect.height}px`;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+
+      function makeConfetti() {
+        const width = finalScene.clientWidth;
+        const palette = ["#f0ede6", "#b9bab6", "#777b7c", "#ffffff", "#4e5253"];
+
+        confettiPieces = Array.from({ length: reduceMotion ? 25 : 105 }, (_, index) => ({
+          x: Math.random() * width,
+          y: -20 - Math.random() * 500,
+          width: 4 + Math.random() * 7,
+          height: 7 + Math.random() * 12,
+          color: palette[index % palette.length],
+          speed: 1.3 + Math.random() * 3.2,
+          drift: -0.7 + Math.random() * 1.4,
+          rotation: Math.random() * Math.PI,
+          spin: -0.09 + Math.random() * 0.18,
+          opacity: 0.58 + Math.random() * 0.42
+        }));
+      }
+
+      function drawConfetti() {
+        const width = finalScene.clientWidth;
+        const height = finalScene.clientHeight;
+        ctx.clearRect(0, 0, width, height);
+
+        confettiPieces.forEach(piece => {
+          piece.y += piece.speed;
+          piece.x += piece.drift;
+          piece.rotation += piece.spin;
+
+          if (piece.y > height + 20) {
+            piece.y = -30;
+            piece.x = Math.random() * width;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = piece.opacity;
+          ctx.translate(piece.x, piece.y);
+          ctx.rotate(piece.rotation);
+          ctx.fillStyle = piece.color;
+          ctx.fillRect(-piece.width / 2, -piece.height / 2, piece.width, piece.height);
+          ctx.restore();
+        });
+
+        confettiFrame = requestAnimationFrame(drawConfetti);
+      }
+
+      function startConfetti() {
+        stopConfetti();
+        sizeCanvas();
+        makeConfetti();
+        drawConfetti();
+
+        if (reduceMotion) {
+          window.setTimeout(stopConfetti, 1200);
+        }
+      }
+
+      function stopConfetti() {
+        if (confettiFrame) cancelAnimationFrame(confettiFrame);
+        confettiFrame = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+
+      function showDestination() {
+        showScene(voucherScene, finalScene, replayButton);
+        window.setTimeout(startConfetti, reduceMotion ? 20 : 420);
+      }
+
+      function resetExperience() {
+        stopConfetti();
+        revealedCount = 0;
+        progressFill.style.width = "0%";
+        progressCount.textContent = "0/7";
+        destinationButton.classList.remove("is-visible");
+
+        revealButtons.forEach((button, index) => {
+          button.classList.remove("is-revealed", "is-current");
+          button.classList.toggle("is-locked", index !== 0);
+          button.setAttribute("aria-expanded", "false");
+          button.disabled = index !== 0;
+        });
+
+        revealButtons[0].classList.add("is-current");
+        showScene(finalScene, startScene, giftButton);
+      }
+
+      giftButton.addEventListener("click", openGift);
+      destinationButton.addEventListener("click", showDestination);
+      replayButton.addEventListener("click", resetExperience);
+      revealButtons.forEach(button => {
+        button.addEventListener("click", () => revealHint(button));
+      });
+
+      window.addEventListener("resize", () => {
+        if (!finalScene.hidden) sizeCanvas();
+      });
+
+      lucide.createIcons();
+    })();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a1af8570f07f8fda',t:'MTc4NDAyMTU1OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
